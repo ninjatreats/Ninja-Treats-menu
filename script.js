@@ -618,82 +618,111 @@
 
   // ---- Add to Home Screen ----
   (function initInstallPrompt(){
+  
+  // ---- PWA Installation and Service Worker ----
+  (function initInstallPrompt() {
     const INSTALL_DISMISSED_KEY = 'ntInstallDismissed';
     const installBtn = document.getElementById('installBtn');
     const iosToast = document.getElementById('iosInstallToast');
 
-    // Already installed (running standalone)? Never show the button.
-    const isStandalone = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches
-      || window.navigator.standalone === true;
-    if(isStandalone) return;
+    const isStandalone =
+      (window.matchMedia &&
+       window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+
+    if (isStandalone) {
+      if (installBtn) installBtn.style.display = 'none';
+      return;
+    }
+
+    // Register external service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', {
+          scope: './'
+        })
+        .then(registration => {
+          console.log('Ninja Treats PWA ready:', registration.scope);
+        })
+        .catch(error => {
+          console.error('Service Worker error:', error);
+        });
+      });
+    }
+
+    if (!installBtn || !iosToast) return;
 
     let dismissed = false;
-    try{ dismissed = localStorage.getItem(INSTALL_DISMISSED_KEY) === '1'; }catch(e){ /* ignore */ }
-    if(dismissed) return;
 
-    // Build a manifest on the fly so this stays a single self-contained file.
-    try{
-      const manifest = {
-        name: 'Ninja Treats',
-        short_name: 'Ninja Treats',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#0b0d0a',
-        theme_color: '#0b0d0a',
-        icons: [{
-          src: document.querySelector('link[rel="icon"]').href,
-          sizes: '256x256',
-          type: 'image/png'
-        }]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], {type:'application/json'});
-      const link = document.createElement('link');
-      link.rel = 'manifest';
-      link.href = URL.createObjectURL(blob);
-      document.head.appendChild(link);
-    }catch(e){ /* manifest injection best-effort only */ }
+    try {
+      dismissed =
+        localStorage.getItem(INSTALL_DISMISSED_KEY) === '1';
+    } catch (e) {}
 
-    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+    if (dismissed) return;
+
+    const isIOS =
+      /iphone|ipad|ipod/i.test(navigator.userAgent) &&
+      !window.MSStream;
+
     let deferredPrompt = null;
 
-    window.addEventListener('beforeinstallprompt', function(e){
+    window.addEventListener('beforeinstallprompt', function(e) {
       e.preventDefault();
       deferredPrompt = e;
       installBtn.style.display = 'flex';
     });
 
-    window.addEventListener('appinstalled', function(){
+    window.addEventListener('appinstalled', function() {
       installBtn.style.display = 'none';
-      try{ localStorage.setItem(INSTALL_DISMISSED_KEY, '1'); }catch(e){ /* ignore */ }
+
+      try {
+        localStorage.setItem(INSTALL_DISMISSED_KEY, '1');
+      } catch (e) {}
+
+      deferredPrompt = null;
     });
 
-    // iOS never fires beforeinstallprompt, so show the button immediately
-    // with manual Share-sheet instructions instead.
-    if(isIOS){
+    if (isIOS) {
       installBtn.style.display = 'flex';
     }
 
-    installBtn.addEventListener('click', function(e){
+    installBtn.addEventListener('click', async function(e) {
       e.stopPropagation();
-      if(deferredPrompt){
+
+      if (deferredPrompt) {
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.finally(function(){
-          deferredPrompt = null;
+
+        const result = await deferredPrompt.userChoice;
+
+        if (result.outcome === 'accepted') {
           installBtn.style.display = 'none';
-        });
-      } else if(isIOS){
-        iosToast.style.display = iosToast.style.display === 'block' ? 'none' : 'block';
+        }
+
+        deferredPrompt = null;
+
+      } else if (isIOS) {
+        iosToast.style.display =
+          iosToast.style.display === 'block' ? 'none' : 'block';
       }
     });
 
-    document.addEventListener('click', function(e){
-      if(iosToast.style.display === 'block' && !e.target.closest('#iosInstallToast') && !e.target.closest('#installBtn')){
+    document.addEventListener('click', function(e) {
+      if (
+        iosToast.style.display === 'block' &&
+        !e.target.closest('#iosInstallToast') &&
+        !e.target.closest('#installBtn')
+      ) {
         iosToast.style.display = 'none';
       }
     });
 
-    iosToast.addEventListener('click', function(e){ e.stopPropagation(); });
+    iosToast.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+
   })();
+
 
   // ---- Load menu data and boot the app ----
   // Everything above this point only *defines* functions/listeners; nothing
