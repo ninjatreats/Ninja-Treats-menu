@@ -619,9 +619,11 @@
   // ---- Add to Home Screen ----
   (function initInstallPrompt(){
   
+  
   // ---- PWA Installation and Service Worker ----
   (function initInstallPrompt() {
     const INSTALL_DISMISSED_KEY = 'ntInstallDismissed';
+
     const installBtn = document.getElementById('installBtn');
     const iosToast = document.getElementById('iosInstallToast');
 
@@ -635,17 +637,23 @@
       return;
     }
 
-    // Register external service worker
+    // Register external Service Worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js', {
           scope: './'
         })
         .then(registration => {
-          console.log('Ninja Treats PWA ready:', registration.scope);
+          console.log(
+            'Ninja Treats PWA registered:',
+            registration.scope
+          );
         })
         .catch(error => {
-          console.error('Service Worker error:', error);
+          console.error(
+            'Service Worker registration failed:',
+            error
+          );
         });
       });
     }
@@ -667,12 +675,14 @@
 
     let deferredPrompt = null;
 
+    // Android / Chromium installation prompt
     window.addEventListener('beforeinstallprompt', function(e) {
       e.preventDefault();
       deferredPrompt = e;
       installBtn.style.display = 'flex';
     });
 
+    // Installation completed
     window.addEventListener('appinstalled', function() {
       installBtn.style.display = 'none';
 
@@ -683,6 +693,7 @@
       deferredPrompt = null;
     });
 
+    // iPhone installation instructions
     if (isIOS) {
       installBtn.style.display = 'flex';
     }
@@ -707,6 +718,7 @@
       }
     });
 
+    // Close iOS instructions when tapping outside
     document.addEventListener('click', function(e) {
       if (
         iosToast.style.display === 'block' &&
