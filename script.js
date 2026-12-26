@@ -617,7 +617,7 @@
   document.getElementById('backToDetailsBtn').addEventListener('click', backToDetails);
 
   // ---- Add to Home Screen ----
-  (function initInstallPrompt(){
+
   
   
   // ---- PWA Installation and Service Worker ----
