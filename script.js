@@ -20,18 +20,35 @@
   // state: id -> qty (0 = unchecked)
   const state = {};
 
-  function buildMenuHTML(){
-    let html = "";
-    MENU.forEach(cat=>{
-      html += `<div class="cat">
-        <div class="cat-head"><span class="cat-icon">${cat.icon}</span><span class="cat-title ${cat.colorClass}">${cat.title}</span></div>`;
-      cat.items.forEach(it=>{
-        html += renderItem(it);
-      });
-      html += `</div>`;
+  
+function buildMenuHTML(){
+  let html = "";
+
+  MENU.forEach(cat => {
+    // Show only available items
+    const visibleItems = cat.items.filter(
+      item => item.available !== false
+    );
+
+    // Hide the category if no items are available
+    if (visibleItems.length === 0) return;
+
+    html += `<div class="cat">
+      <div class="cat-head">
+        <span class="cat-icon">${cat.icon}</span>
+        <span class="cat-title ${cat.colorClass}">${cat.title}</span>
+      </div>`;
+
+    visibleItems.forEach(item => {
+      html += renderItem(item);
     });
-    return html;
-  }
+
+    html += `</div>`;
+  });
+
+  return html;
+}
+
 
   function renderItem(it){
     const isAvailable = it.available !== false; // menu.json can mark an item "available": false to 86 it
