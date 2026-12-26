@@ -11,7 +11,7 @@
     {
       "key": "best",
       "title": "Best Sellers",
-      "icon": "\u2b50",
+      "icon": "⭐",
       "colorClass": "gold",
       "items": [
         {
@@ -270,7 +270,7 @@
     {
       "key": "vrat",
       "title": "Vrat Special",
-      "icon": "\ud83d\udd49\ufe0f",
+      "icon": "🕉️",
       "colorClass": "purple",
       "items": [
         {
@@ -351,7 +351,7 @@
         {
           "id": "vs4",
           "name": "Large Vrat Thali",
-          "desc": "4 kuttu poori, 2 types sabji (dry aloo jeera, gravy aloo tamatar), 2 pc sabudana vada, roasted makhana peanut \u2014 all served in one plate using sendha namak",
+          "desc": "4 kuttu poori, 2 types sabji (dry aloo jeera, gravy aloo tamatar), 2 pc sabudana vada, roasted makhana peanut — all served in one plate using sendha namak",
           "price": 249,
           "available": true
         }
@@ -360,7 +360,7 @@
     {
       "key": "snacks",
       "title": "Evening Snacks",
-      "icon": "\u2615",
+      "icon": "☕",
       "colorClass": "green",
       "items": [
         {
@@ -368,14 +368,14 @@
           "name": "Pyazi Pakora (10 pcs)",
           "desc": "Crispy onion fritters",
           "price": 109,
-          "available": true
+          "available": false
         },
         {
           "id": "es2",
           "name": "Aloo Pakora (10 pcs)",
           "desc": "Crispy potato fritters",
           "price": 109,
-          "available": true
+          "available": false
         },
         {
           "id": "es3",
@@ -389,7 +389,7 @@
     {
       "key": "breakfast",
       "title": "Breakfast Special",
-      "icon": "\ud83c\udf05",
+      "icon": "🌅",
       "colorClass": "orange",
       "items": [
         {
@@ -411,7 +411,7 @@
     {
       "key": "addons",
       "title": "Add-ons",
-      "icon": "\ud83c\udf6f",
+      "icon": "🍯",
       "colorClass": "yellow",
       "items": [
         {
@@ -426,28 +426,28 @@
           "name": "Cold Drink (300ml)",
           "desc": "Chilled soft drink",
           "price": 28,
-          "available": true
+          "available": false
         },
         {
           "id": "ao3",
           "name": "Masala Chaach",
           "desc": "Spiced buttermilk",
           "price": 25,
-          "available": true
+          "available": false
         },
         {
           "id": "ao4",
           "name": "Mint Masala Chaach",
           "desc": "Spiced buttermilk with mint",
           "price": 30,
-          "available": true
+          "available": false
         },
         {
           "id": "ao5",
           "name": "Boondi Masala Chaach",
           "desc": "Spiced buttermilk with boondi",
           "price": 30,
-          "available": true
+          "available": false
         },
         {
           "id": "ao6",
