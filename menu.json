@@ -19,7 +19,7 @@
           "name": "Masala Aloo Stuffed Sandwich (4 pcs)",
           "desc": "Crispy, spicy & tasty",
           "price": 119,
-          "available": true,
+          "available": false,
           "variantGroups": [
             {
               "id": "opt",
@@ -454,14 +454,14 @@
           "name": "Curd (200gm)",
           "desc": "Fresh homemade curd",
           "price": 25,
-          "available": true
+          "available": false
         },
         {
           "id": "ao7",
           "name": "Pickle",
           "desc": "Homemade mango pickle",
           "price": 3,
-          "available": true
+          "available": false
         }
       ]
     }
