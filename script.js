@@ -533,6 +533,20 @@ function buildMenuHTML(){
   });
   document.getElementById('copyUpiBtn').addEventListener('click', copyUpiId);
 
+  const utrField = document.getElementById('utrInput');
+  const orderButton = document.getElementById('confirmPaidBtn');
+  function updateUtrReadyState(){
+    const value = utrField.value.trim().replace(/\\s+/g, '');
+    const valid = /^[A-Za-z0-9]{8,24}$/.test(value);
+    orderButton.disabled = !valid;
+    if(value.length > 0 && !valid){
+      document.getElementById('paymentError').textContent = 'Enter a valid UTR / reference (8–24 letters or numbers).';
+    } else {
+      document.getElementById('paymentError').textContent = '';
+    }
+  }
+  utrField.addEventListener('input', updateUtrReadyState);
+
   document.getElementById('confirmPaidBtn').addEventListener('click', async function(){
     const button = this;
     const utrInput = document.getElementById('utrInput');
@@ -579,7 +593,8 @@ function buildMenuHTML(){
     }catch(err){
       errorEl.textContent = err.message || 'Network error. Please try again.';
       button.disabled = false;
-      button.textContent = 'Submit Payment for Verification';
+      button.textContent = 'Order Now!';
+      button.disabled = !/^[A-Za-z0-9]{8,24}$/.test(utrInput.value.trim().replace(/\\s+/g, ''));
     }
   });
 
@@ -640,10 +655,12 @@ function buildMenuHTML(){
 
     document.getElementById('payQrStep').style.display = 'block';
     document.getElementById('paySuccessStep').style.display = 'none';
-    document.getElementById('confirmPaidBtn').disabled = false;
-    document.getElementById('confirmPaidBtn').textContent = 'Submit Payment for Verification';
+    document.getElementById('confirmPaidBtn').disabled = true;
+    document.getElementById('confirmPaidBtn').textContent = 'Order Now!';
     document.getElementById('utrInput').value = '';
     document.getElementById('paymentError').textContent = '';
+    document.getElementById('confirmPaidBtn').disabled = true;
+    document.getElementById('confirmPaidBtn').textContent = 'Order Now!';
     selectPaymentMethod('upi');
     generateQrCode();
 
