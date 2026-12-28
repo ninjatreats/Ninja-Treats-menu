@@ -446,3 +446,18 @@
   .payment-disclaimer{
     margin:16px 16px 0;font-size:11px;color:var(--muted);line-height:1.5;text-align:center;
   }
+
+
+/* Payment method layout hardening */
+#payQrStep .payment-methods{display:block!important;width:auto!important;margin:16px 16px 0!important;padding:14px!important;background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:14px!important;}
+#payQrStep .payment-method-title{display:block!important;color:var(--white)!important;font-size:14px!important;font-weight:700!important;margin:0 0 10px!important;}
+#payQrStep button.payment-method{appearance:none!important;-webkit-appearance:none!important;box-sizing:border-box!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:11px!important;width:100%!important;min-height:62px!important;margin:8px 0 0!important;padding:11px 12px!important;border:1px solid var(--line)!important;border-radius:11px!important;background:#10130f!important;color:var(--white)!important;text-align:left!important;font:inherit!important;white-space:normal!important;box-shadow:none!important;}
+#payQrStep button.payment-method.active{border:1.5px solid var(--gold)!important;background:rgba(242,183,5,.09)!important;}
+#payQrStep .payment-method-icon{display:block!important;flex:0 0 28px!important;width:28px!important;font-size:21px!important;text-align:center!important;}
+#payQrStep .payment-method-copy{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:3px!important;min-width:0!important;white-space:normal!important;}
+#payQrStep .payment-method-copy strong{display:block!important;font-size:13px!important;line-height:1.35!important;color:var(--white)!important;}
+#payQrStep .payment-method-copy small{display:block!important;font-size:10.5px!important;line-height:1.4!important;color:var(--muted)!important;}
+#payQrStep .payment-method-check{display:block!important;flex:0 0 18px!important;width:18px!important;opacity:0!important;color:var(--gold)!important;text-align:center!important;}
+#payQrStep .payment-method.active .payment-method-check{opacity:1!important;}
+#payQrStep .upi-launch-panel{display:block;margin:0 16px;}
+#payQrStep .launch-upi-btn{display:block!important;width:100%!important;margin:12px 0 0!important;box-sizing:border-box!important;}
