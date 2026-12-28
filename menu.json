@@ -19,7 +19,7 @@
           "name": "Masala Aloo Stuffed Sandwich (4 pcs)",
           "desc": "Crispy, spicy & tasty",
           "price": 119,
-          "available": false,
+          "available": true,
           "variantGroups": [
             {
               "id": "opt",
@@ -351,7 +351,7 @@
         {
           "id": "vs4",
           "name": "Large Vrat Thali",
-          "desc": "4 kuttu poori, 2 types sabji (dry aloo jeera, gravy aloo tamatar), 1 pc sabudana vada, roasted makhana peanut — all served in one plate using sendha namak",
+          "desc": "4 kuttu poori, 2 types sabji (dry aloo jeera, gravy aloo tamatar), 2 pc sabudana vada, roasted makhana peanut — all served in one plate using sendha namak",
           "price": 249,
           "available": true
         }
@@ -368,14 +368,14 @@
           "name": "Pyazi Pakora (10 pcs)",
           "desc": "Crispy onion fritters",
           "price": 109,
-          "available": false
+          "available": true
         },
         {
           "id": "es2",
           "name": "Aloo Pakora (10 pcs)",
           "desc": "Crispy potato fritters",
           "price": 109,
-          "available": false
+          "available": true
         },
         {
           "id": "es3",
@@ -426,42 +426,42 @@
           "name": "Cold Drink (300ml)",
           "desc": "Chilled soft drink",
           "price": 28,
-          "available": false
+          "available": true
         },
         {
           "id": "ao3",
           "name": "Masala Chaach",
           "desc": "Spiced buttermilk",
           "price": 25,
-          "available": false
+          "available": true
         },
         {
           "id": "ao4",
           "name": "Mint Masala Chaach",
           "desc": "Spiced buttermilk with mint",
           "price": 30,
-          "available": false
+          "available": true
         },
         {
           "id": "ao5",
           "name": "Boondi Masala Chaach",
           "desc": "Spiced buttermilk with boondi",
           "price": 30,
-          "available": false
+          "available": true
         },
         {
           "id": "ao6",
           "name": "Curd (200gm)",
           "desc": "Fresh homemade curd",
           "price": 25,
-          "available": false
+          "available": true
         },
         {
           "id": "ao7",
           "name": "Pickle",
           "desc": "Homemade mango pickle",
           "price": 3,
-          "available": false
+          "available": true
         }
       ]
     }
