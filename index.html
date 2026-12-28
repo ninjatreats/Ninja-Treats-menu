@@ -152,25 +152,37 @@
     </div>
 
     <div id="payQrStep">
-      <div class="qr-card">
+      <div class="payment-methods">
+        <div class="payment-method-title">Choose how you want to pay</div>
+        <button class="payment-method active" type="button" data-payment-method="upi">
+          <span class="payment-method-icon">📲</span>
+          <span class="payment-method-copy"><strong>Pay by any UPI app</strong><small>PhonePe, Google Pay, Paytm, BHIM and more</small></span>
+          <span class="payment-method-check">✓</span>
+        </button>
+        <button class="payment-method" type="button" data-payment-method="qr">
+          <span class="payment-method-icon">▦</span>
+          <span class="payment-method-copy"><strong>Pay by QR code</strong><small>Scan with any UPI app</small></span>
+          <span class="payment-method-check">✓</span>
+        </button>
+        <button class="payment-method" type="button" data-payment-method="id">
+          <span class="payment-method-icon">@</span>
+          <span class="payment-method-copy"><strong>Pay using UPI ID</strong><small>Copy the UPI ID and pay manually</small></span>
+          <span class="payment-method-check">✓</span>
+        </button>
+      </div>
+
+      <div class="upi-launch-panel" id="upiLaunchPanel">
+        <div class="upi-launch-note">Your UPI app chooser will open with the exact order amount and Ninja Treats payment details filled in.</div>
+        <button class="pay-now-btn launch-upi-btn" id="launchUpiBtn" type="button">Make Payment · ₹0</button>
+        <div class="upi-launch-fallback">If no app opens, use the QR code or UPI ID options below.</div>
+      </div>
+
+      <div class="qr-card payment-option-panel" id="qrPaymentPanel" style="display:none;">
         <div class="qrcode-box" id="qrcodeDiv"></div>
-        <button class="download-qr-btn" id="downloadQrBtn">⬇ Download QR Code</button>
+        <button class="download-qr-btn" id="downloadQrBtn" type="button">⬇ Download QR Code</button>
       </div>
 
-      <div class="upi-id-card">
-        <div class="upi-id-label">Pay to UPI ID</div>
-        <div class="upi-id-row">
-          <span class="upi-id-value" id="upiIdText">9451386375@ibl</span>
-          <button class="copy-btn" id="copyUpiBtn">Copy</button>
-        </div>
-      </div>
-
-      <div class="payment-instructions">
-        1. Scan the QR using any UPI app and complete the payment.<br>
-        2. Return here and enter the UTR / UPI transaction reference number.<br>
-        3. Submit it. Ninja Treats will verify the payment manually.
-      </div>
-      <div class="upi-id-card">
+      <div class="upi-id-card payment-option-panel" id="upiIdPanel" style="display:none;">
         <div class="upi-id-label">Payee</div>
         <div class="upi-id-value">Ninja Treats</div>
         <div class="upi-id-label upi-id-label-spaced">UPI ID</div>
@@ -179,15 +191,18 @@
           <button class="copy-btn" id="copyUpiBtn" type="button">Copy</button>
         </div>
       </div>
+
+      <div class="payment-instructions">
+        After completing payment, return here and enter the UTR / transaction reference. Ninja Treats will verify the payment manually.
+      </div>
       <div class="utr-card">
         <label class="upi-id-label" for="utrInput">UTR / Transaction Reference</label>
         <input class="utr-input" id="utrInput" type="text" inputmode="text" autocomplete="off" maxlength="24" placeholder="Enter UTR / reference number">
-        <div class="utr-help">Usually shown in your UPI app's transaction details. This number is not proof of payment; we will verify it against the received payment.</div>
+        <div class="utr-help">Find this in your UPI app's successful transaction details. A submitted reference is not proof of payment.</div>
       </div>
       <button class="pay-now-btn" id="confirmPaidBtn" type="button">Submit Payment for Verification</button>
       <div class="payment-error" id="paymentError" role="alert" aria-live="polite"></div>
     </div>
-
     <div id="paySuccessStep" style="display:none;">
       <div class="success-card">
         <div class="success-icon">🕒</div>
