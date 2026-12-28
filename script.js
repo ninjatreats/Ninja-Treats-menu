@@ -536,7 +536,7 @@ function buildMenuHTML(){
   const utrField = document.getElementById('utrInput');
   const orderButton = document.getElementById('confirmPaidBtn');
   function updateUtrReadyState(){
-    const value = utrField.value.trim().replace(/\\s+/g, '');
+    const value = utrField.value.trim().replace(/\s+/g, '');
     const valid = /^[A-Za-z0-9]{8,24}$/.test(value);
     orderButton.disabled = !valid;
     if(value.length > 0 && !valid){
@@ -551,7 +551,7 @@ function buildMenuHTML(){
     const button = this;
     const utrInput = document.getElementById('utrInput');
     const errorEl = document.getElementById('paymentError');
-    const utr = utrInput.value.trim().replace(/\\s+/g, '');
+    const utr = utrInput.value.trim().replace(/\s+/g, '');
     const { total } = getCartTotals();
     errorEl.textContent = '';
 
@@ -594,7 +594,7 @@ function buildMenuHTML(){
       errorEl.textContent = err.message || 'Network error. Please try again.';
       button.disabled = false;
       button.textContent = 'Order Now!';
-      button.disabled = !/^[A-Za-z0-9]{8,24}$/.test(utrInput.value.trim().replace(/\\s+/g, ''));
+      button.disabled = !/^[A-Za-z0-9]{8,24}$/.test(utrInput.value.trim().replace(/\s+/g, ''));
     }
   });
 
