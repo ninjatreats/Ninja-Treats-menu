@@ -184,14 +184,14 @@
           "id": "bs5",
           "name": "White Sauce Pasta",
           "desc": "Creamy, cheesy & delicious",
-          "price": 179,
+          "price": 199,
           "available": true
         },
         {
           "id": "bs6",
           "name": "Masala Macaroni",
           "desc": "Spicy Indian style",
-          "price": 139,
+          "price": 149,
           "available": true
         },
         {
@@ -327,7 +327,7 @@
           "id": "vs3",
           "name": "Small Vrat Thali",
           "desc": "4 kuttu poori, roasted makhana peanut with dry aloo jeera sabji or gravy aloo tamatar sabji",
-          "price": 199,
+          "price": 169,
           "available": true,
           "variantGroups": [
             {
@@ -381,7 +381,7 @@
           "id": "es3",
           "name": "Bhelpuri (Serves 2)",
           "desc": "Tossed puffed rice with veggies & chutneys",
-          "price": 109,
+          "price": 99,
           "available": true
         }
       ]
@@ -403,7 +403,7 @@
           "id": "bf2",
           "name": "Suji Upma (Serves 2)",
           "desc": "Healthy & satisfying",
-          "price": 149,
+          "price": 189,
           "available": true
         }
       ]
