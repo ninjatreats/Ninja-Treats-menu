@@ -645,10 +645,13 @@ function buildMenuHTML(){
     document.getElementById('utrInput').value = '';
     document.getElementById('paymentError').textContent = '';
     selectPaymentMethod('upi');
-    document.getElementById('launchUpiBtn').textContent = 'Make Payment · ₹' + getCartTotals().total;
     generateQrCode();
 
     updateBar();
+    // Set the launch CTA from the same total shown in the amount card.
+    const paymentTotal = getCartTotals().total;
+    document.getElementById('paymentAmount').textContent = '₹' + paymentTotal;
+    document.getElementById('launchUpiBtn').textContent = 'Make Payment · ₹' + paymentTotal;
     window.scrollTo(0,0);
   }
   function backToDetails(){
