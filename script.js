@@ -266,14 +266,15 @@ function buildMenuHTML(){
     return { subtotal, delivery, total: subtotal + delivery, count };
   }
 
-  // ---- UPI payment (QR-based) ----
+  // ---- UPI payment and manual verification submission ----
+  const PAYMENT_API = 'https://ninja-treats-publisher.order-ninjatreats.workers.dev';
   let qrCodeInstance = null;
 
   function buildUpiPayUrl(){
     const { total } = getCartTotals();
     const amount = total > 0 ? total.toFixed(2) : '1.00';
     const note = encodeURIComponent('Ninja Treats Order');
-    return `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${amount}&cu=INR&tn=${note}`;
+    return `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME || 'Ninja Treats')}&am=${amount}&cu=INR&tn=${note}`;
   }
 
   function generateQrCode(){
@@ -306,6 +307,7 @@ function buildMenuHTML(){
   function copyUpiId(){
     const text = UPI_ID;
     const btn = document.getElementById('copyUpiBtn');
+    if(!text){ return; }
     function markCopied(){
       btn.textContent = 'Copied!';
       btn.classList.add('copied');
@@ -390,7 +392,7 @@ function buildMenuHTML(){
     }
   }
 
-  function buildOrderMessage(){
+  function buildOrderMessage(paymentStatus, utr){
     let subtotal = 0;
     const lines = [];
 
@@ -445,14 +447,15 @@ function buildMenuHTML(){
       msg += `\n\n📞 *Contact Number:* ${phone}`;
     }
 
-    msg += `\n\n💳 *Payment:* Paid via UPI to ${UPI_ID} (customer-confirmed)`;
+    msg += `\n\n💳 *Payment:* ${paymentStatus || 'Not yet verified'}`;
+    if(utr) msg += `\n*UTR / Reference:* ${utr}`;
 
     msg += `\n\nPlease confirm my order. Thank you! 🙏`;
     return msg;
   }
 
-  function sendOrder(){
-    const msg = buildOrderMessage();
+  function sendOrder(paymentStatus, utr){
+    const msg = buildOrderMessage(paymentStatus, utr);
     const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`;
     const win = window.open(url, '_blank');
     if(!win){
@@ -508,18 +511,54 @@ function buildMenuHTML(){
   document.getElementById('downloadQrBtn').addEventListener('click', downloadQr);
   document.getElementById('copyUpiBtn').addEventListener('click', copyUpiId);
 
-  let paymentConfirmed = false;
-  document.getElementById('paidConfirmRow').addEventListener('click', function(){
-    paymentConfirmed = !paymentConfirmed;
-    document.getElementById('paidChk').classList.toggle('on', paymentConfirmed);
-    document.getElementById('confirmPaidBtn').disabled = !paymentConfirmed;
-  });
+  document.getElementById('confirmPaidBtn').addEventListener('click', async function(){
+    const button = this;
+    const utrInput = document.getElementById('utrInput');
+    const errorEl = document.getElementById('paymentError');
+    const utr = utrInput.value.trim().replace(/\\s+/g, '');
+    const { total } = getCartTotals();
+    errorEl.textContent = '';
 
-  document.getElementById('confirmPaidBtn').addEventListener('click', function(){
-    if(this.disabled) return;
-    document.getElementById('payQrStep').style.display = 'none';
-    document.getElementById('paySuccessStep').style.display = 'block';
-    setTimeout(sendOrder, 900);
+    if(!/^[A-Za-z0-9]{8,24}$/.test(utr)){
+      errorEl.textContent = 'Enter a valid UTR / transaction reference (8–24 letters or numbers).';
+      utrInput.focus();
+      return;
+    }
+    if(!total || total <= 0){
+      errorEl.textContent = 'Your cart total is invalid. Please return to the menu and check your order.';
+      return;
+    }
+
+    const fields = getFieldValues();
+    const orderId = 'NT-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2,7).toUpperCase();
+    const orderSummary = buildOrderMessage('Payment submitted — pending manual verification', utr);
+
+    button.disabled = true;
+    button.textContent = 'Submitting…';
+    try{
+      const response = await fetch(PAYMENT_API + '/payment/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orderId,
+          utr,
+          amount: total,
+          customerName: 'Ninja Treats Customer',
+          customerPhone: fields.phone || '',
+          orderSummary
+        })
+      });
+      const result = await response.json().catch(()=>({}));
+      if(!response.ok) throw new Error(result.error || result.message || 'Could not submit payment reference. Please try again.');
+      document.getElementById('payQrStep').style.display = 'none';
+      document.getElementById('paySuccessStep').style.display = 'block';
+      document.getElementById('pendingReference').textContent = 'Order reference: ' + orderId + ' · UTR: ' + utr + ' · Status: Pending verification';
+      setTimeout(()=>sendOrder('Submitted — pending manual verification', utr), 500);
+    }catch(err){
+      errorEl.textContent = err.message || 'Network error. Please try again.';
+      button.disabled = false;
+      button.textContent = 'Submit Payment for Verification';
+    }
   });
 
   document.getElementById('newCustomerBtn').addEventListener('click', function(){ setCustomerType('new'); });
