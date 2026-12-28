@@ -364,6 +364,8 @@ function buildMenuHTML(){
     if(currentScreen === 'payment'){
       bar.style.display = 'none';
       document.getElementById('paymentAmount').textContent = '₹' + total;
+      const launchButton = document.getElementById('launchUpiBtn');
+      if(launchButton) launchButton.textContent = 'Make Payment · ₹' + total;
       return;
     }
     bar.style.display = 'block';
