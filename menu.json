@@ -239,7 +239,7 @@
           "id": "bs8",
           "name": "Roti (1 pc)",
           "desc": "Soft tandoori roti",
-          "price": 15,
+          "price": 12,
           "available": true,
           "variantGroups": [
             {
