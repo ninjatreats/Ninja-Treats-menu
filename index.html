@@ -204,12 +204,18 @@
       <div class="payment-error" id="paymentError" role="alert" aria-live="polite"></div>
     </div>
     <div id="paySuccessStep" style="display:none;">
-      <div class="success-card">
-        <div class="success-icon">🕒</div>
-        <div class="success-title">Payment Submitted</div>
-        <div class="success-text">Your payment reference has been submitted. Payment is <strong>pending manual verification</strong>. WhatsApp will open so you can send the order details.</div>
+      <div class="success-card order-sent-card">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">Order Sent!</div>
+        <div class="success-text">
+          Thank you for ordering from <strong>Ninja Treats!</strong><br><br>
+          Your order details have been sent to us on WhatsApp. Our team is getting things ready in the kitchen. Your food will be freshly prepared, packed with care and on its way to you soon!<br><br>
+          Sit back and relax — we'll take care of the rest.
+        </div>
+        <div class="order-status-note">Payment reference received · Payment verification is pending.</div>
       </div>
       <div class="pending-reference" id="pendingReference"></div>
+      <button class="pay-now-btn home-return-btn" id="goHomeAfterOrderBtn" type="button">⌂ Go to Home Page</button>
     </div>
 
     <div class="payment-disclaimer">Do not submit until your UPI app shows the transfer as successful. Submitting a UTR does not automatically verify or confirm payment. Ninja Treats will check the received payment manually.</div>
