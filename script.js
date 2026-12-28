@@ -618,9 +618,10 @@ function buildMenuHTML(){
 
     document.getElementById('payQrStep').style.display = 'block';
     document.getElementById('paySuccessStep').style.display = 'none';
-    paymentConfirmed = false;
-    document.getElementById('paidChk').classList.remove('on');
-    document.getElementById('confirmPaidBtn').disabled = true;
+    document.getElementById('confirmPaidBtn').disabled = false;
+    document.getElementById('confirmPaidBtn').textContent = 'Submit Payment for Verification';
+    document.getElementById('utrInput').value = '';
+    document.getElementById('paymentError').textContent = '';
     generateQrCode();
 
     updateBar();
