@@ -598,6 +598,19 @@ function buildMenuHTML(){
     }
   });
 
+  document.getElementById('goHomeAfterOrderBtn').addEventListener('click', function(){
+    // Return to the app's launch/home screen after the customer has seen the confirmation.
+    clearCart();
+    document.getElementById('paymentScreen').classList.remove('active');
+    document.getElementById('detailsScreen').classList.remove('active');
+    document.getElementById('menuScreen').classList.remove('active');
+    document.getElementById('launchScreen').classList.remove('hidden');
+    document.getElementById('payQrStep').style.display = 'block';
+    document.getElementById('paySuccessStep').style.display = 'none';
+    currentScreen = 'menu';
+    window.scrollTo(0,0);
+  });
+
   document.getElementById('newCustomerBtn').addEventListener('click', function(){ setCustomerType('new'); });
   document.getElementById('prevCustomerBtn').addEventListener('click', function(){ setCustomerType('returning'); });
 
