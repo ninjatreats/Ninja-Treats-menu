@@ -42,7 +42,6 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<body>
 <div id="app">
 
   <!-- SCREEN 0: LAUNCHER -->
@@ -161,28 +160,44 @@
       <div class="upi-id-card">
         <div class="upi-id-label">Pay to UPI ID</div>
         <div class="upi-id-row">
-          <span class="upi-id-value" id="upiIdText">9451386375@ybl</span>
+          <span class="upi-id-value" id="upiIdText">9451386375@ibl</span>
           <button class="copy-btn" id="copyUpiBtn">Copy</button>
         </div>
       </div>
 
-      <div class="paid-confirm" id="paidConfirmRow">
-        <div class="chk" id="paidChk">✓</div>
-        <div class="paid-confirm-text">Please check the box if payment is done</div>
+      <div class="payment-instructions">
+        1. Scan the QR using any UPI app and complete the payment.<br>
+        2. Return here and enter the UTR / UPI transaction reference number.<br>
+        3. Submit it. Ninja Treats will verify the payment manually.
       </div>
-
-      <button class="pay-now-btn" id="confirmPaidBtn" disabled>Send Order Now</button>
+      <div class="upi-id-card">
+        <div class="upi-id-label">Payee</div>
+        <div class="upi-id-value">Ninja Treats</div>
+        <div class="upi-id-label upi-id-label-spaced">UPI ID</div>
+        <div class="upi-id-row">
+          <span class="upi-id-value" id="upiIdText">9451386375@ibl</span>
+          <button class="copy-btn" id="copyUpiBtn" type="button">Copy</button>
+        </div>
+      </div>
+      <div class="utr-card">
+        <label class="upi-id-label" for="utrInput">UTR / Transaction Reference</label>
+        <input class="utr-input" id="utrInput" type="text" inputmode="text" autocomplete="off" maxlength="24" placeholder="Enter UTR / reference number">
+        <div class="utr-help">Usually shown in your UPI app's transaction details. This number is not proof of payment; we will verify it against the received payment.</div>
+      </div>
+      <button class="pay-now-btn" id="confirmPaidBtn" type="button">Submit Payment for Verification</button>
+      <div class="payment-error" id="paymentError" role="alert" aria-live="polite"></div>
     </div>
 
     <div id="paySuccessStep" style="display:none;">
       <div class="success-card">
-        <div class="success-icon">✅</div>
-        <div class="success-title">Payment Confirmed!</div>
-        <div class="success-text">Opening WhatsApp to send your order…</div>
+        <div class="success-icon">🕒</div>
+        <div class="success-title">Payment Submitted</div>
+        <div class="success-text">Your payment reference has been submitted. Payment is <strong>pending manual verification</strong>. WhatsApp will open so you can send the order details.</div>
       </div>
+      <div class="pending-reference" id="pendingReference"></div>
     </div>
 
-    <div class="payment-disclaimer">Payment happens directly in your UPI app — this page doesn't process, store, or verify payment details on its own. Please only confirm after the transfer actually succeeds.</div>
+    <div class="payment-disclaimer">Do not submit until your UPI app shows the transfer as successful. Submitting a UTR does not automatically verify or confirm payment. Ninja Treats will check the received payment manually.</div>
 
     <div class="footer-space"></div>
   </div>
