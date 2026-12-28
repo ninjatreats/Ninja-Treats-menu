@@ -509,6 +509,26 @@ function buildMenuHTML(){
   });
 
   document.getElementById('downloadQrBtn').addEventListener('click', downloadQr);
+
+  // UPI Intent opens the Android chooser for installed UPI apps.
+  function selectPaymentMethod(method){
+    document.querySelectorAll('[data-payment-method]').forEach(btn=>{
+      btn.classList.toggle('active', btn.getAttribute('data-payment-method') === method);
+    });
+    document.getElementById('upiLaunchPanel').style.display = method === 'upi' ? 'block' : 'none';
+    document.getElementById('qrPaymentPanel').style.display = method === 'qr' ? 'block' : 'none';
+    document.getElementById('upiIdPanel').style.display = method === 'id' ? 'block' : 'none';
+  }
+
+  document.querySelectorAll('[data-payment-method]').forEach(btn=>{
+    btn.addEventListener('click', ()=>selectPaymentMethod(btn.getAttribute('data-payment-method')));
+  });
+
+  document.getElementById('launchUpiBtn').addEventListener('click', function(){
+    if(!UPI_ID){ document.getElementById('paymentError').textContent = 'UPI ID is not configured.'; return; }
+    // A standard UPI URI lets Android display the chooser for compatible installed apps.
+    window.location.href = buildUpiPayUrl();
+  });
   document.getElementById('copyUpiBtn').addEventListener('click', copyUpiId);
 
   document.getElementById('confirmPaidBtn').addEventListener('click', async function(){
@@ -622,6 +642,8 @@ function buildMenuHTML(){
     document.getElementById('confirmPaidBtn').textContent = 'Submit Payment for Verification';
     document.getElementById('utrInput').value = '';
     document.getElementById('paymentError').textContent = '';
+    selectPaymentMethod('upi');
+    document.getElementById('launchUpiBtn').textContent = 'Make Payment · ₹' + getCartTotals().total;
     generateQrCode();
 
     updateBar();
