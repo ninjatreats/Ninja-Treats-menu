@@ -466,3 +466,12 @@
 #payQrStep .payment-method.active .payment-method-check{opacity:1!important;}
 #payQrStep .upi-launch-panel{display:block;margin:0 16px;}
 #payQrStep .launch-upi-btn{display:block!important;width:100%!important;margin:12px 0 0!important;box-sizing:border-box!important;}
+
+
+/* Order sent confirmation screen */
+.order-sent-card{padding:28px 22px;}
+.order-sent-card .success-icon{font-size:48px;margin-bottom:12px;}
+.order-sent-card .success-title{font-size:25px;color:var(--gold);margin-bottom:14px;}
+.order-sent-card .success-text{font-size:14px;line-height:1.75;}
+.order-status-note{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;line-height:1.5;color:var(--muted);}
+.home-return-btn{margin:18px 16px 0;width:calc(100% - 32px);}
