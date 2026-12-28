@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'ninja-treats-pwa-v6';
+const CACHE_NAME = 'ninja-treats-pwa-v7';
 
 const APP_FILES = [
   './',
